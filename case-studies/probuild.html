@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ProBuild Case Study — Andrew R. Villalon</title>
+    <meta name="description" content="How I built ProBuild alone: a construction ERP for Prodisenyo Builders that cut payroll from 2 days to 30 minutes and put nine roles in one system." />
+    <meta name="author" content="Andrew R. Villalon" />
+    <meta property="og:title" content="ProBuild Case Study — Andrew R. Villalon" />
+    <meta property="og:description" content="How I built ProBuild alone: a construction ERP for Prodisenyo Builders that cut payroll from 2 days to 30 minutes and put nine roles in one system." />
+    <meta property="og:image" content="https://www.andrewvillalon.online/assets/probuild.png" />
+    <link rel="canonical" href="https://www.andrewvillalon.online/case-studies/probuild.html" />
+    <link rel="icon" href="../assets/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="case-study.css" />
+    <script src="case-study.js"></script>
+  </head>
+  <body>
+    <header class="cs-topbar">
+      <div class="cs-wrap">
+        <a class="cs-back" href="../index.html#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 18l-6-6 6-6"/></svg> All projects</a>
+        <button class="cs-theme-toggle" id="cs-theme-toggle" type="button" aria-label="Toggle light and dark mode"><svg class="cs-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="cs-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      </div>
+    </header>
+
+    <main class="cs-wrap">
+      <section class="cs-hero">
+        <span class="cs-pill cs-reveal">Case Study · Construction ERP</span>
+        <h1 class="cs-title cs-reveal">ProBuild <em>ERP</em></h1>
+        <p class="cs-lede cs-reveal">A construction company was running payroll, purchasing and project costs on Excel and chat messages. As its only software engineer, I replaced that with <strong>one system for nine roles</strong>, from the CEO to the site engineer, then rebuilt it from scratch when the first version stopped being good enough.</p>
+        <dl class="cs-meta cs-reveal">
+          <div><dt>Role</dt><dd>Sole software engineer<br />Intern → full-time (July 2026)</dd></div>
+          <div><dt>Client</dt><dd>Prodisenyo Builders Corp.<br />Cagayan de Oro</dd></div>
+          <div><dt>Timeline</dt><dd>V1: Feb – Oct 2026<br />V2: Nov 2026 – present</dd></div>
+          <div><dt>Stack</dt><dd>Next.js 16, React 19, TypeScript, Supabase (PostgreSQL), Tailwind CSS, shadcn/ui, Zod</dd></div>
+        </dl>
+        <div class="cs-actions cs-reveal">
+          <a class="cs-btn primary" href="https://prodisenyo-probuild.vercel.app/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg><span>Open V1 Demo</span></a>
+        </div>
+        <figure class="cs-cover cs-reveal">
+          <img src="../assets/probuild.png" alt="ProBuild screenshot" width="1600" height="1000" />
+        </figure>
+        <div class="cs-stats cs-reveal">
+          <div class="cs-stat"><div class="cs-stat-value">2 days → 30 min</div><div class="cs-stat-label">Payroll time per cutoff</div></div>
+          <div class="cs-stat"><div class="cs-stat-value">~200</div><div class="cs-stat-label">Employees and workers paid</div></div>
+          <div class="cs-stat"><div class="cs-stat-value">9</div><div class="cs-stat-label">Roles, CEO to site engineer</div></div>
+          <div class="cs-stat"><div class="cs-stat-value">12–15</div><div class="cs-stat-label">Projects tracked in V2</div></div>
+        </div>
+      </section>
+
+      <section class="cs-section cs-reveal">
+        <div class="cs-section-head">
+          <span class="cs-section-num">01 — The problem</span>
+          <h2>Two days of typing, every payroll</h2>
+        </div>
+        <div class="cs-body">
+          <p>When I joined Prodisenyo Builders as an intern in February 2026, the company was already running several construction projects at once, but almost nothing about its operations was in a system.</p>
+          <p>Every payroll cutoff started the same way. Someone exported the attendance logs from the biometric machines and typed them into Excel by hand, row by row, for nearly <strong>200 employees and workers</strong>. It took about <strong>two days</strong>, and one wrong cell meant someone was paid the wrong amount.</p>
+          <p>Money going out was even harder to follow. Material requests, price approvals and project expenses moved through chat messages and spreadsheets. The CEO approved purchases one message at a time, but he had no single place to see how much a project had actually spent against its budget.</p>
+          <p class="cs-quote">The company didn't need another spreadsheet. It needed one place where every peso had an owner, an approval and a receipt.</p>
+        </div>
+      </section>
+      <section class="cs-section cs-reveal">
+        <div class="cs-section-head">
+          <span class="cs-section-num">02 — Version 1</span>
+          <h2>Start with the pain everyone feels</h2>
+        </div>
+        <div class="cs-body">
+          <p>I started with payroll, because it was the most painful and the easiest to measure. In V1, the payroll manager uploads the biometric attendance files, reviews the parsed records, and generates payroll with branch-specific rates, paid hours, overtime, holidays and deductions. The report then goes to the CEO for approval instead of being passed around as a file.</p>
+          <p>Payroll went from <strong>about two days of manual encoding to about 30 minutes</strong>.</p>
+          <p>Once the team trusted the system with payroll, I added more of the daily work: overtime requests, a budget tracker, a cost estimator, material requests, and CEO approval queues with a dashboard. By July 2026, the company hired me full-time.</p>
+        </div>
+      </section>
+      <section class="cs-section cs-reveal">
+        <div class="cs-section-head">
+          <span class="cs-section-num">03 — The rebuild</span>
+          <h2>Why I threw V1 away</h2>
+        </div>
+        <div class="cs-body">
+          <p>V1 proved the idea, but it didn't age well. As features piled up, pages became slow and took too long to render. The screens were more complicated than the team needed. And when I reviewed the code honestly, I found deeper problems: some data access <strong>skipped the database's security rules</strong>, and some workflows had gaps that let records end up in states nobody had planned for.</p>
+          <p>For a system that handles payroll and company money, "mostly works" isn't good enough. In November 2026, I decided to rebuild it from scratch as <strong>ProBuild V2</strong>, keeping V1 only as a reference. Before writing a single feature, I set the rules the new system would follow:</p>
+          <ul>
+            <li><strong>Every write goes through one door.</strong> Changes go through a server action that calls a PostgreSQL function (RPC), and every read is filtered by Row-Level Security. Each role can only see and change what it's allowed to, and that rule lives in the database, not just in the UI.</li>
+            <li><strong>No silent overwrites.</strong> Editable records carry a version number. If two people edit the same record, the second save is rejected instead of quietly erasing the first person's work.</li>
+            <li><strong>Financial records are never deleted.</strong> They are voided or replaced, and every step writes an audit log entry, so there is always a trail of who changed what.</li>
+            <li><strong>Every decision is written down.</strong> I keep a decisions log (35 entries so far) that records each product and technical choice and the reason behind it, so the CEO and I can always look back at why the system works the way it does.</li>
+          </ul>
+          <p>V2 is faster, with a much simpler interface, and it's built on rules I can trust as the system grows.</p>
+        </div>
+      </section>
+      <section class="cs-section cs-reveal">
+        <div class="cs-section-head">
+          <span class="cs-section-num">04 — Hardest part</span>
+          <h2>The cost estimator</h2>
+        </div>
+        <div class="cs-body">
+          <p>The hardest feature to get right was the cost estimator. Not because of the code, but because it had to match <strong>how the estimators actually work</strong>, not how I assumed they worked.</p>
+          <p>A construction estimate is a bill of quantities (BOQ). Each item has a scope, a quantity and a unit, and it breaks down into material, labor, equipment or subcontractor lines. Some items are lump sums ("1 LOT"), which really behave like subcontractor quotes. VAT can differ from project to project. Getting all of that into a screen that was still easy to use took several rounds of demos and feedback.</p>
+          <p>The breakthrough was to stop fighting Excel. The estimators were always going to prepare their numbers in a spreadsheet first, so V2 <strong>requires the Excel file to be uploaded</strong> with the estimate, and the system compares the Excel grand total against the total entered in the system. If they don't match, it warns the engineer before anything reaches the CEO.</p>
+          <div class="cs-callout"><span class="cs-label">What I learned</span><p>The best feature isn't the one with the most options. It's the one that fits the habits people already have, and then quietly checks their work.</p></div>
+          <p>Once the CEO approves an estimate, it becomes the project's <strong>baseline</strong>, and every purchase and expense afterward is measured against it.</p>
+        </div>
+      </section>
+      <section class="cs-section cs-reveal">
+        <div class="cs-section-head">
+          <span class="cs-section-num">05 — The workflow</span>
+          <h2>Every peso has an approval</h2>
+        </div>
+        <div class="cs-body">
+          <p>V2 connects the whole life of a project, from the first estimate to the last receipt:</p>
+          <ol class="cs-flow">
+            <li class="cs-flow-step"><div><span>CEO</span><p>Creates the project with its budget ceiling and VAT, and assigns the estimate engineer.</p></div></li>
+            <li class="cs-flow-step"><div><span>Estimate engineer</span><p>Builds the BOQ estimate, uploads the Excel file, and submits it. The system checks that the totals match.</p></div></li>
+            <li class="cs-flow-step"><div><span>CEO</span><p>Approves the estimate as the project's baseline, or returns it with a reason, then activates the project and assigns a site engineer.</p></div></li>
+            <li class="cs-flow-step"><div><span>Site engineer</span><p>Requests materials. Asking for more than the estimate needs a reason, and the CEO approves every request.</p></div></li>
+            <li class="cs-flow-step"><div><span>Purchaser</span><p>Orders the items, in one or more orders. The CEO approves the price on the first order, on any higher price, or when ordering more than was approved.</p></div></li>
+            <li class="cs-flow-step"><div><span>Purchaser and accounting</span><p>Upload the PO or receipt and record each payment. A payment can never exceed the unpaid balance.</p></div></li>
+            <li class="cs-flow-step"><div><span>Site engineer</span><p>Records each delivery as it arrives. Split deliveries are supported, and an order is settled only when it's fully delivered and fully paid.</p></div></li>
+            <li class="cs-flow-step"><div><span>Accounting and CEO</span><p>Accounting adds project expenses and company overhead with proof, and the CEO approves each one. The CEO sees ceiling, estimate, committed and actual cost for every project.</p></div></li>
+          </ol>
+        </div>
+      </section>
+      <section class="cs-section cs-reveal">
+        <div class="cs-section-head">
+          <span class="cs-section-num">06 — Working with the CEO</span>
+          <h2>Teaching the system, one role at a time</h2>
+        </div>
+        <div class="cs-body">
+          <p>I work directly with the CEO, and he's the one who decides whether the system succeeds. So before each release, I don't just send a link. I <strong>demo the whole flow from beginning to end</strong>, then sit with him and walk through exactly what his role does: what he approves, what he can return, and what each number on his dashboard means.</p>
+          <p>Watching people use V1 taught me more than any requirements document. When a screen confused them, it went into V2 simpler. When a workflow didn't match how they really worked, like purchases being paid in parts or materials arriving in several deliveries, it became a rule in the system and an entry in the decisions log.</p>
+        </div>
+      </section>
+      <section class="cs-section cs-reveal">
+        <div class="cs-section-head">
+          <span class="cs-section-num">07 — Results</span>
+          <h2>What changed</h2>
+        </div>
+        <div class="cs-body">
+          <ul>
+            <li><strong>Payroll</strong> went from about two days of manual encoding to about 30 minutes per cutoff, for nearly 200 employees and workers.</li>
+            <li><strong>Purchasing and expenses</strong> now follow one approval path, with receipts, payments and deliveries recorded against each order.</li>
+            <li><strong>The CEO</strong> can see each project's approved estimate, committed costs and actual spending in one place instead of asking around.</li>
+            <li><strong>ProBuild V2</strong> is in active development and already in use by 9 users across 12 to 15 projects.</li>
+            <li><strong>For me</strong>, this project turned an internship into a full-time role in July 2026.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="cs-section cs-reveal">
+        <div class="cs-section-head">
+          <span class="cs-section-num">08 — What's next</span>
+          <h2>Still building</h2>
+        </div>
+        <div class="cs-body">
+          <p>V2 is still growing. Next, I'm moving payroll and company operating expenses into the new system, adding an activity log and user management, and building <strong>ProPlan</strong>, a browser-based tool that lets engineers measure, count and mark up construction plans without expensive desktop software.</p>
+          <p>The biggest lesson so far: rebuilding V1 felt like going backwards, but it was the most important decision of the project. A system people trust with their money has to be correct first and fast second, and it has to be simple enough that they actually use it.</p>
+        </div>
+      </section>
+      <footer class="cs-next">
+        <a class="cs-next-link" href="dinklab.html">
+          <span class="cs-label">Next case study</span>
+          <div class="cs-next-title">DinkLab</div>
+        </a>
+        <p class="cs-contact">Want to build something like this?<br /><a href="mailto:andrewvillalon.dev@gmail.com">andrewvillalon.dev@gmail.com</a></p>
+      </footer>
+    </main>
+  </body>
+</html>

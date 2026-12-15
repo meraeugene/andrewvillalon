@@ -2562,7 +2562,7 @@
               "A responsive fashion e-commerce storefront with men's and women's categories, smooth motion, and clear product sections.",
             techs: ["Next.js", "Tailwind CSS", "UI/UX Design"],
             tags: ["Web UI", "Visual Style", "Responsive"],
-            liveUrl: "https://fashion-ecommerce-inky.vercel.app/",
+            liveUrl: "https://fashion-ecommerce-lake.vercel.app/",
             githubUrl: "https://github.com/meraeugene/fashion-ecommerce",
           },
           {
@@ -2574,7 +2574,7 @@
               "A portfolio website for an interior architecture studio with simple layouts, smooth transitions, and clear project showcases.",
             techs: ["Next.js", "TypeScript", "Tailwind", "Framer Motion"],
             tags: ["Landing Page", "UI Layout", "Web Design"],
-            liveUrl: "https://eli-studio-phi.vercel.app/",
+            liveUrl: "https://eli-studio-seven.vercel.app/",
             githubUrl: "https://github.com/meraeugene/eli-studio",
           },
           {
@@ -2583,7 +2583,7 @@
             year: "2025",
             imageUrl: "assets/dinklab.png",
             description:
-              "A booking platform for a two-court pickleball facility in Koronadal City with real-time availability, proof-of-payment review, and email confirmations. Handled nearly 700 bookings.",
+              "A booking platform for a two-court pickleball facility in Koronadal City with real-time availability, proof-of-payment review, and email confirmations. Handled 749 bookings.",
             techs: [
               "Next.js",
               "Supabase",
@@ -2597,6 +2597,7 @@
             tags: ["Web Design", "Visual Layout", "Prototype"],
             liveUrl: "https://dinklab.app/",
             githubUrl: "https://github.com/meraeugene/DinkLab",
+            caseStudyUrl: "case-studies/dinklab.html",
           },
          
 {
@@ -2648,12 +2649,12 @@
             githubUrl: "https://github.com/meraeugene/prodisenyo-builders",
           },
           {
-            name: "Probuild Platform",
+            name: "ProBuild V2",
             role: "UI Design and Working Prototype",
             year: "2026",
             imageUrl: "assets/probuild.png",
             description:
-              "A construction ERP connecting attendance, payroll, budgets, expenses, and financial reports, with role-based access for six roles and a CEO dashboard.",
+              "A solo-built construction ERP for nine roles, from CEO to site engineer, covering estimating, purchasing, accounting, payroll, and a live budget-vs-actual CEO dashboard.",
             techs: [
               "Next.js",
               "Supabase",
@@ -2665,6 +2666,7 @@
             tags: ["Dashboard UI", "Web App", "Clean Layout"],
             liveUrl: "https://prodisenyo-probuild.vercel.app/",
             githubUrl: "",
+            caseStudyUrl: "case-studies/probuild.html",
           },
           {
             name: "Archivia",
@@ -2685,6 +2687,7 @@
             tags: ["Search UI", "Web Design", "Academic Tool"],
             liveUrl: "",
             githubUrl: "",
+            caseStudyUrl: "case-studies/archivia.html",
           },
           {
             name: "Fortify",
@@ -2693,10 +2696,11 @@
             imageUrl: "assets/fortify.png",
             description:
               "A security check tool that scans links and text from images to spot phishing signs and suspicious threats clearly.",
-            techs: ["Next.js", "Supabase", "TypeScript", "Tailwind CSS"],
+            techs: ["Next.js", "TypeScript", "MongoDB", "Firebase Auth", "PayMongo", "AWS S3"],
             tags: ["Tool UI", "Web App", "Clean States"],
-            liveUrl: "https://url-fortify-topaz.vercel.app/",
+            liveUrl: "https://url-fortify-neon.vercel.app/",
             githubUrl: "https://github.com/meraeugene/url-fortify",
+            caseStudyUrl: "case-studies/url-fortify.html",
           },
         ];
 
@@ -2767,6 +2771,12 @@
         const hudLabel = document.getElementById("hud-changing-label");
 
         const projectActionIcons = {
+          caseStudy: `
+            <svg class="proj-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/>
+              <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5ZM8 7h8M8 11h6"/>
+            </svg>
+          `,
           github: `
             <svg class="proj-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.9c-2.78.62-3.37-1.22-3.37-1.22-.45-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.93.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.34 9.34 0 0 1 12 6.93c.85 0 1.7.12 2.5.35 1.9-1.33 2.74-1.05 2.74-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9v2.82c0 .27.18.59.69.49A10.04 10.04 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>
@@ -2857,6 +2867,14 @@
             actions.appendChild(live);
           }
 
+          if (project.caseStudyUrl) {
+            const caseStudy = document.createElement("a");
+            caseStudy.href = project.caseStudyUrl;
+            caseStudy.className = "proj-action-link active-state github-action";
+            setProjectActionContent(caseStudy, "caseStudy", "Read Case Study");
+            actions.appendChild(caseStudy);
+          }
+
           if (project.githubUrl) {
             const github = document.createElement("a");
             github.href = project.githubUrl;
@@ -2865,7 +2883,7 @@
             github.rel = "noopener noreferrer";
             setProjectActionContent(github, "github", "View Code");
             actions.appendChild(github);
-          } else if (!project.liveUrl) {
+          } else if (!project.liveUrl && !project.caseStudyUrl) {
             const previewBadge = document.createElement("span");
             previewBadge.className = "proj-action-link disabled-state github-action";
             setProjectActionContent(previewBadge, "lock", "Image Preview");
