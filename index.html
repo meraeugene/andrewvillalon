@@ -759,6 +759,23 @@
           filter 0.4s ease;
       }
 
+      .project-preview-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        border-radius: inherit;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.45s ease;
+      }
+
+      .project-canvas-window.is-previewing .project-preview-video {
+        opacity: 1;
+      }
+
       .landscape-project-frame:hover .project-canvas-window img {
         filter: contrast(1.04);
       }
@@ -2558,6 +2575,7 @@
             role: "Web and UI Design",
             year: "2026",
             imageUrl: "assets/elegantvibes.png",
+            videoUrl: "assets/videos/elegantvibes.mp4",
             description:
               "A responsive fashion e-commerce storefront with men's and women's categories, smooth motion, and clear product sections.",
             techs: ["Next.js", "Tailwind CSS", "UI/UX Design"],
@@ -2570,6 +2588,7 @@
             role: "Portfolio and Landing UI",
             year: "2025",
             imageUrl: "assets/elistudio.png",
+            videoUrl: "assets/videos/elistudio.mp4",
             description:
               "A portfolio website for an interior architecture studio with simple layouts, smooth transitions, and clear project showcases.",
             techs: ["Next.js", "TypeScript", "Tailwind", "Framer Motion"],
@@ -2605,6 +2624,7 @@
   role: "Full Stack Developer & UI/UX Designer",
   year: "2025",
   imageUrl: "assets/twogether-v3.png",
+  videoUrl: "assets/videos/twogether.mp4",
   description:
   "A premium movie discovery and social platform with a sleek cinematic interface, personalized recommendations, curated watchlists, and interactive community features.",
   techs: [
@@ -2629,6 +2649,7 @@
             role: "Catalog and Web Layout",
             year: "2025",
             imageUrl: "assets/mrdepot.png",
+            videoUrl: "assets/videos/mrdepot.mp4",
             description:
               "A solo-built company site with a filterable materials catalog, project showcases, and a contact form that sends client inquiries to email.",
             techs: ["Next.js", "Supabase", "TypeScript", "Tailwind CSS", "SWR"],
@@ -2641,6 +2662,7 @@
             role: "Web Design and Live Site",
             year: "2026",
             imageUrl: "assets/prodisenyo-builders.png",
+            videoUrl: "assets/videos/prodisenyo-builders.mp4",
             description:
               "A solo-built company website presenting 35 projects across five categories, plus services and the company's mission and vision.",
             techs: ["Next.js", "@phosphor-icons/react", "SEO"],
@@ -2694,6 +2716,7 @@
             role: "Security Check UI",
             year: "2024",
             imageUrl: "assets/fortify.png",
+            videoUrl: "assets/videos/fortify.mp4",
             description:
               "A security check tool that scans links and text from images to spot phishing signs and suspicious threats clearly.",
             techs: ["Next.js", "TypeScript", "MongoDB", "Firebase Auth", "PayMongo", "AWS S3"],
@@ -2817,6 +2840,18 @@
           image.loading = "lazy";
           canvas.appendChild(image);
 
+          if (project.videoUrl) {
+            const video = document.createElement("video");
+            video.className = "project-preview-video";
+            video.dataset.src = project.videoUrl;
+            video.muted = true;
+            video.loop = true;
+            video.playsInline = true;
+            video.preload = "none";
+            video.setAttribute("aria-hidden", "true");
+            canvas.appendChild(video);
+          }
+
           const meta = document.createElement("div");
           meta.className = "project-meta-editorial";
 
@@ -2909,6 +2944,50 @@
           });
           initClickableWindows();
           initFramerObserver();
+          initPreviewVideos();
+        }
+
+        // Project preview videos: play on hover with a mouse, autoplay in view on touch screens
+        function initPreviewVideos() {
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+          const windows = document.querySelectorAll(".project-canvas-window");
+
+          const start = (win) => {
+            const video = win.querySelector(".project-preview-video");
+            if (!video) return;
+            if (!video.src) video.src = video.dataset.src;
+            const playing = video.play();
+            if (playing && playing.catch) playing.catch(() => {});
+            win.classList.add("is-previewing");
+          };
+          const stop = (win, rewind) => {
+            const video = win.querySelector(".project-preview-video");
+            if (!video) return;
+            video.pause();
+            if (rewind) video.currentTime = 0;
+            win.classList.remove("is-previewing");
+          };
+
+          if (canHover) {
+            windows.forEach((win) => {
+              win.addEventListener("mouseenter", () => start(win));
+              win.addEventListener("mouseleave", () => stop(win, true));
+            });
+          } else if ("IntersectionObserver" in window) {
+            const previewObserver = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) start(entry.target);
+                  else stop(entry.target, false);
+                });
+              },
+              { threshold: 0.6 },
+            );
+            windows.forEach((win) => {
+              if (win.querySelector(".project-preview-video")) previewObserver.observe(win);
+            });
+          }
         }
 
         renderProjects();
