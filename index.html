@@ -924,7 +924,7 @@
         color: inherit;
         text-align: left;
         opacity: 0.55;
-        transition: opacity 0.3s ease;
+        transition: opacity 0.12s ease;
       }
 
       .pg-thumb img {
@@ -3285,9 +3285,13 @@
             if (e.target === galleryEl) closePageGallery();
           });
           let scrollTimer = null;
+          track.addEventListener("scrollend", () => {
+            if (galleryState) galleryState.jumping = false;
+          });
           track.addEventListener(
             "scroll",
             () => {
+              if (galleryState && galleryState.jumping) return;
               clearTimeout(scrollTimer);
               scrollTimer = setTimeout(() => {
                 if (!galleryState) return;
@@ -3318,7 +3322,8 @@
             const img = document.createElement("img");
             img.src = pg.src;
             img.alt = `${project.name}: ${pg.title} page`;
-            img.loading = i < 2 ? "eager" : "lazy";
+            img.loading = "eager";
+            img.decoding = "async";
             slide.appendChild(img);
             track.appendChild(slide);
 
@@ -3329,7 +3334,7 @@
             const timg = document.createElement("img");
             timg.src = pg.src;
             timg.alt = "";
-            timg.loading = "lazy";
+            timg.decoding = "async";
             const label = document.createElement("span");
             label.textContent = pg.title;
             thumb.append(timg, label);
@@ -3357,9 +3362,21 @@
           if (!galleryState) return;
           const total = galleryState.project.pages.length;
           const next = Math.max(0, Math.min(total - 1, i));
+          if (next === galleryState.index) return;
           const track = galleryEl.querySelector(".pg-track");
-          track.scrollTo({ left: next * track.clientWidth, behavior: "smooth" });
+          const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          const far = Math.abs(next - galleryState.index) > 1;
+          // Highlight right away; jumps of more than one page cut straight there
           setActivePage(next);
+          galleryState.jumping = true;
+          clearTimeout(galleryState.jumpTimer);
+          galleryState.jumpTimer = setTimeout(() => {
+            if (galleryState) galleryState.jumping = false;
+          }, 600);
+          track.scrollTo({
+            left: next * track.clientWidth,
+            behavior: reduce || far ? "auto" : "smooth",
+          });
         }
 
         function setActivePage(i) {
@@ -3371,7 +3388,10 @@
           galleryEl.querySelector(".pg-next").disabled = i === pages.length - 1;
           galleryEl.querySelectorAll(".pg-thumb").forEach((t, k) => {
             t.classList.toggle("is-active", k === i);
-            if (k === i) t.scrollIntoView({ block: "nearest", inline: "center" });
+            if (k === i) {
+              const strip = t.parentElement;
+              strip.scrollLeft = t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2;
+            }
           });
         }
 
