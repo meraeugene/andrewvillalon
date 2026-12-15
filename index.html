@@ -2947,47 +2947,59 @@
           initPreviewVideos();
         }
 
-        // Project preview videos: play on hover with a mouse, autoplay in view on touch screens
+        // Project preview videos: autoplay (muted) for the card currently in view.
+        // Cards stack while scrolling on desktop, so only the front-most visible card plays.
         function initPreviewVideos() {
           if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-          const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-          const windows = document.querySelectorAll(".project-canvas-window");
+          const windows = Array.from(
+            document.querySelectorAll(".project-canvas-window"),
+          );
+          if (!document.querySelector(".project-preview-video")) return;
+          let active = null;
 
           const start = (win) => {
             const video = win.querySelector(".project-preview-video");
-            if (!video) return;
             if (!video.src) video.src = video.dataset.src;
             const playing = video.play();
             if (playing && playing.catch) playing.catch(() => {});
             win.classList.add("is-previewing");
           };
-          const stop = (win, rewind) => {
-            const video = win.querySelector(".project-preview-video");
-            if (!video) return;
-            video.pause();
-            if (rewind) video.currentTime = 0;
+          const stop = (win) => {
+            win.querySelector(".project-preview-video").pause();
             win.classList.remove("is-previewing");
           };
 
-          if (canHover) {
+          const pickActive = () => {
+            const vh = window.innerHeight;
+            let next = null;
             windows.forEach((win) => {
-              win.addEventListener("mouseenter", () => start(win));
-              win.addEventListener("mouseleave", () => stop(win, true));
+              const r = win.getBoundingClientRect();
+              const visible = r.top < vh * 0.65 && r.bottom > vh * 0.3;
+              if (visible) next = win; // later cards sit in front of earlier ones
             });
-          } else if ("IntersectionObserver" in window) {
-            const previewObserver = new IntersectionObserver(
-              (entries) => {
-                entries.forEach((entry) => {
-                  if (entry.isIntersecting) start(entry.target);
-                  else stop(entry.target, false);
-                });
-              },
-              { threshold: 0.6 },
-            );
-            windows.forEach((win) => {
-              if (win.querySelector(".project-preview-video")) previewObserver.observe(win);
-            });
-          }
+            // The front card may have no video (it covers the one behind it)
+            if (next && !next.querySelector(".project-preview-video")) next = null;
+            if (next === active) return;
+            if (active) stop(active);
+            active = next;
+            if (active) start(active);
+          };
+
+          let ticking = false;
+          window.addEventListener(
+            "scroll",
+            () => {
+              if (ticking) return;
+              ticking = true;
+              requestAnimationFrame(() => {
+                ticking = false;
+                pickActive();
+              });
+            },
+            { passive: true },
+          );
+          window.addEventListener("resize", pickActive);
+          pickActive();
         }
 
         renderProjects();
