@@ -236,7 +236,9 @@ img {
   background: var(--bg-secondary);
 }
 
-.cs-cover img {
+.cs-cover img,
+.cs-cover video {
+  display: block;
   width: 100%;
   height: auto;
 }
