@@ -42,7 +42,7 @@
           <a class="cs-btn primary" href="https://prodisenyo-probuild.vercel.app/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg><span>Open V1 Demo</span></a>
         </div>
         <figure class="cs-cover cs-reveal">
-          <video src="../assets/videos/probuild.mp4" poster="../assets/videos/probuild-poster.jpg" width="1920" height="1080" controls playsinline preload="metadata" aria-label="ProBuild preview: one cement order from estimate to delivery"></video>
+          <video src="../assets/videos/probuild.mp4" poster="../assets/videos/probuild-poster.jpg" width="1920" height="1080" controls playsinline preload="metadata" aria-label="ProBuild preview: one estimate from new project to CEO approval"></video>
         </figure>
         <div class="cs-stats cs-reveal">
           <div class="cs-stat"><div class="cs-stat-value">2 days → 30 min</div><div class="cs-stat-label">Payroll time per cutoff</div></div>
@@ -99,10 +99,12 @@
         </div>
         <div class="cs-body">
           <p>The hardest feature to get right was the cost estimator. Not because of the code, but because it had to match <strong>how the estimators actually work</strong>, not how I assumed they worked.</p>
-          <p>A construction estimate is a bill of quantities (BOQ). Each item has a scope, a quantity and a unit, and it breaks down into material, labor, equipment or subcontractor lines. Some items are lump sums ("1 LOT"), which really behave like subcontractor quotes. VAT can differ from project to project. Getting all of that into a screen that was still easy to use took several rounds of demos and feedback.</p>
-          <p>The breakthrough was to stop fighting Excel. The estimators were always going to prepare their numbers in a spreadsheet first, so V2 <strong>requires the Excel file to be uploaded</strong> with the estimate, and the system compares the Excel grand total against the total entered in the system. If they don't match, it warns the engineer before anything reaches the CEO.</p>
+          <p>A construction estimate is a bill of quantities (BOQ). Each item has a scope, a quantity and a unit, and it breaks down into material, labor, equipment or subcontractor lines. Some items are lump sums ("1 LOT"), which really behave like subcontractor quotes. VAT is chosen per estimate: exclusive, inclusive or none. Getting all of that into a screen that was still easy to use took several rounds of demos and feedback.</p>
+          <p>My first answer was to accept Excel: estimators uploaded their workbook and the system checked its total. Watching them work showed me the real problem was earlier. They worked out every quantity by steps on paper (length × width = area, area × 12.5 = CHB pieces) and only typed the answer. So the Excel upload went away, and V2 gives each estimator <strong>a notepad for every material</strong> instead. A step builder turns their method into a recipe, with 25 ready formulas based on a standard estimating reference for tiles, CHB, concrete, rebar, plaster and paint. Next time they type only what they measured, the notepad shows the working line by line, and one click puts the answer in as the quantity.</p>
+          <p>The estimate also has to leave the system the way people expect to read it. One click gives the client's <strong>BOQ PDF</strong> and a <strong>Detailed PDF</strong> laid out like the estimator's own cost sheet. When a client sends an RFQ in their own Excel layout, the estimator uploads it once as a saved format, and ProBuild prints the BOQ in that client's template, logo and all.</p>
           <div class="cs-callout"><span class="cs-label">What I learned</span><p>The best feature isn't the one with the most options. It's the one that fits the habits people already have, and then quietly checks their work.</p></div>
-          <p>Once the CEO approves an estimate, it becomes the project's <strong>baseline</strong>, and every purchase and expense afterward is measured against it.</p>
+          <p>The CEO can review every line of a submitted estimate, or edit it himself, before he approves it. Once he approves, it becomes the project's <strong>baseline</strong>, and every purchase and expense afterward is measured against it.</p>
+          <p>The next step is <strong>ProPlan</strong>, a plan takeoff tool now in beta. Estimators trace walls and rooms on the drawings, and it measures lengths and areas and prices the materials as they draw. Linking those measurements to estimate lines comes next.</p>
         </div>
       </section>
       <section class="cs-section cs-reveal">
@@ -113,14 +115,14 @@
         <div class="cs-body">
           <p>V2 connects the whole life of a project, from the first estimate to the last receipt:</p>
           <ol class="cs-flow">
-            <li class="cs-flow-step"><div><span>CEO</span><p>Creates the project with its budget ceiling and VAT, and assigns the estimate engineer.</p></div></li>
-            <li class="cs-flow-step"><div><span>Estimate engineer</span><p>Builds the BOQ estimate, uploads the Excel file, and submits it. The system checks that the totals match.</p></div></li>
-            <li class="cs-flow-step"><div><span>CEO</span><p>Approves the estimate as the project's baseline, or returns it with a reason, then activates the project and assigns a site engineer.</p></div></li>
+            <li class="cs-flow-step"><div><span>Estimator</span><p>Creates the project, with its client and optional start and end dates.</p></div></li>
+            <li class="cs-flow-step"><div><span>Estimator</span><p>Builds the BOQ estimate, working out quantities in the material notepad, sets VAT and indirect costs, prints the PDFs, and submits it.</p></div></li>
+            <li class="cs-flow-step"><div><span>CEO</span><p>Reviews or edits the estimate, then approves it as the project's baseline or returns it with a reason. Approving can activate the project and assign a site engineer in one step.</p></div></li>
             <li class="cs-flow-step"><div><span>Site engineer</span><p>Requests materials. Asking for more than the estimate needs a reason, and the CEO approves every request.</p></div></li>
             <li class="cs-flow-step"><div><span>Purchaser</span><p>Orders the items, in one or more orders. The CEO approves the price on the first order, on any higher price, or when ordering more than was approved.</p></div></li>
             <li class="cs-flow-step"><div><span>Purchaser and accounting</span><p>Upload the PO or receipt and record each payment. A payment can never exceed the unpaid balance.</p></div></li>
             <li class="cs-flow-step"><div><span>Site engineer</span><p>Records each delivery as it arrives. Split deliveries are supported, and an order is settled only when it's fully delivered and fully paid.</p></div></li>
-            <li class="cs-flow-step"><div><span>Accounting and CEO</span><p>Accounting adds project expenses and company overhead with proof, and the CEO approves each one. The CEO sees ceiling, estimate, committed and actual cost for every project.</p></div></li>
+            <li class="cs-flow-step"><div><span>Accounting and CEO</span><p>Accounting adds project expenses and company overhead with proof, and the CEO approves each one. The CEO sees the approved estimate, committed and actual cost for every project.</p></div></li>
           </ol>
         </div>
       </section>
